@@ -1,3 +1,8 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+  <rect width="180" height="180" rx="40" fill="#196B5B"/>
+  <circle cx="140" cy="42" r="7" fill="#8FD9C6"/>
+  <path d="M140 20l4.2 14.8L159 39l-14.8 4.2L140 58l-4.2-14.8L121 39l14.8-4.2L140 20z" fill="#8FD9C6" opacity=".55"/>
+  <text x="88" y="122" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-1" fill="#FFFFFF" text-anchor="middle">LG</text>
+  <text x="90" y="152" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="3.5" fill="#8FD9C6" text-anchor="middle">CLEANING</text>
 </svg>
+
