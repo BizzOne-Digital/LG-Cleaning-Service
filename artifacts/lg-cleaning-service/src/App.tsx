@@ -3,6 +3,7 @@ import { Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
 import type { ReactNode } from 'react';
 
 import { ErrorBoundary } from '@/components/error-boundary';
+import { IntroSplash } from '@/components/intro-splash';
 import { ScrollToTop } from '@/components/scroll-to-top';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -32,6 +33,7 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <ScrollToTop />
+          <IntroSplash />
           <div className="site-shell">
             <SiteHeader />
             <RoutedErrorBoundary>

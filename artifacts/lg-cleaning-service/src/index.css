@@ -144,7 +144,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.25; }
 .site-header { position: sticky; top: 0; z-index: 50; background: hsl(163 32% 96% / .98); border-bottom: 1px solid hsl(163 16% 89%); }
 .header-inner { width: min(1280px, calc(100% - 72px)); height: 76px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; color: hsl(var(--foreground)); }
-.wordmark-mark { width: 40px; height: 40px; display: grid; place-items: center; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-radius: 12px; font-size: 15px; font-weight: 700; }
+.footer-brand .brand-badge { width: 52px; height: 52px; box-shadow: 0 4px 16px hsl(0 0% 0% / .35), inset 0 0 0 1px hsl(0 0% 100% / .16); }
 .wordmark-copy { display: flex; flex-direction: column; line-height: 1; gap: 4px; }
 .wordmark-copy strong { font-size: 14px; letter-spacing: .14em; font-weight: 700; }
 .wordmark-copy small { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; opacity: .62; }
@@ -499,6 +499,54 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.25; }
 @media (max-width: 640px) {
   .checklist-cols { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Brand badge (logo in header, drawer & footer)                       */
+/* ------------------------------------------------------------------ */
+
+/* The logo artwork is circular with a transparent background; the white
+   disc keeps its white/navy elements readable on light and dark surfaces. */
+.brand-badge { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; background: hsl(0 0% 100%); border-radius: 50%; overflow: hidden; box-shadow: 0 2px 10px hsl(200 16% 13% / .16), inset 0 0 0 1px hsl(163 16% 88%); }
+.brand-badge img { width: 86%; height: 86%; object-fit: contain; }
+
+/* ------------------------------------------------------------------ */
+/* Intro splash (animated brand intro on first load)                   */
+/* ------------------------------------------------------------------ */
+
+body.intro-lock-scroll { overflow: hidden; }
+
+.intro-splash { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 130% at 50% 18%, #133c5e 0%, #0b2440 46%, #050f1c 100%); animation: intro-fade-in .45s ease-out both; transition: opacity .65s ease, transform .65s ease; }
+.intro-splash-leave { opacity: 0; transform: scale(1.045); pointer-events: none; }
+.intro-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.intro-glow { position: absolute; inset: 0; margin: auto; width: min(74vmin, 580px); height: min(74vmin, 580px); border-radius: 50%; background: radial-gradient(circle, hsl(199 95% 55% / .3) 0%, hsl(199 95% 55% / .09) 46%, transparent 72%); animation: intro-glow-pulse 2.6s ease-in-out infinite; }
+.intro-logo { position: relative; width: clamp(190px, 38vmin, 320px); height: auto; filter: drop-shadow(0 20px 48px hsl(0 0% 0% / .55)); animation: intro-logo-in 1s cubic-bezier(.18, .8, .26, 1) both, intro-float 3.4s 1s ease-in-out infinite; }
+.intro-shimmer { position: relative; width: 132px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, transparent, hsl(199 95% 64%), transparent); background-size: 220% 100%; animation: intro-fade-in .6s .45s both, intro-shimmer-slide 1.7s .6s linear infinite; }
+.intro-skip { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: hsl(0 0% 100% / .42); animation: intro-fade-in .9s 1.2s both; }
+
+.intro-bubbles { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.intro-bubbles li { position: absolute; bottom: -14vmin; border-radius: 50%; background: radial-gradient(circle at 32% 28%, hsl(0 0% 100% / .55), hsl(199 95% 62% / .18) 56%, hsl(199 95% 62% / .04)); animation: intro-bubble-rise linear infinite; }
+.intro-bubbles li:nth-child(1) { left: 7%; width: 24px; height: 24px; animation-duration: 7.5s; animation-delay: .1s; }
+.intro-bubbles li:nth-child(2) { left: 18%; width: 12px; height: 12px; animation-duration: 6s; animation-delay: 1.6s; }
+.intro-bubbles li:nth-child(3) { left: 31%; width: 30px; height: 30px; animation-duration: 8.5s; animation-delay: .8s; }
+.intro-bubbles li:nth-child(4) { left: 47%; width: 16px; height: 16px; animation-duration: 6.5s; animation-delay: 2.2s; }
+.intro-bubbles li:nth-child(5) { left: 62%; width: 26px; height: 26px; animation-duration: 7.8s; animation-delay: .4s; }
+.intro-bubbles li:nth-child(6) { left: 74%; width: 11px; height: 11px; animation-duration: 5.6s; animation-delay: 1.2s; }
+.intro-bubbles li:nth-child(7) { left: 85%; width: 22px; height: 22px; animation-duration: 7s; animation-delay: 1.9s; }
+.intro-bubbles li:nth-child(8) { left: 93%; width: 14px; height: 14px; animation-duration: 6.2s; animation-delay: .6s; }
+
+.intro-spark { position: absolute; color: hsl(199 95% 76%); text-shadow: 0 0 14px hsl(199 95% 62% / .85); animation: intro-twinkle 2.3s ease-in-out infinite; }
+.intro-spark-1 { top: 17%; left: 21%; font-size: 22px; animation-delay: .2s; }
+.intro-spark-2 { top: 27%; right: 19%; font-size: 15px; animation-delay: .9s; }
+.intro-spark-3 { bottom: 25%; left: 27%; font-size: 14px; animation-delay: 1.5s; }
+.intro-spark-4 { bottom: 31%; right: 25%; font-size: 19px; animation-delay: .5s; }
+
+@keyframes intro-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-logo-in { from { opacity: 0; transform: translateY(30px) scale(.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes intro-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes intro-glow-pulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes intro-shimmer-slide { 0% { background-position: 210% 0; } 100% { background-position: -210% 0; } }
+@keyframes intro-bubble-rise { to { transform: translateY(-118vh); } }
+@keyframes intro-twinkle { 0%, 100% { opacity: .12; transform: scale(.65) rotate(0deg); } 50% { opacity: 1; transform: scale(1.12) rotate(20deg); } }
 
 
 

@@ -6,6 +6,7 @@ import {
   EMAIL_HREF,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  LOGO_SRC,
   NAV_LINKS,
   PHONE_DISPLAY,
   PHONE_HREF,
@@ -20,7 +21,9 @@ export function SiteFooter() {
       <div className="page-width footer-main">
         <div className="footer-brand">
           <Link href="/" className="wordmark wordmark-light" aria-label={`${BUSINESS_NAME} home`}>
-            <span className="wordmark-mark" aria-hidden="true">LG</span>
+            <span className="brand-badge" aria-hidden="true">
+              <img src={LOGO_SRC} alt="" width={88} height={88} decoding="async" />
+            </span>
             <span className="wordmark-copy">
               <strong>LG</strong>
               <small>Cleaning Service</small>

@@ -5,6 +5,9 @@
 
 export const BUSINESS_NAME = 'LG Cleaning Service';
 
+/** Client logo — optimized 640×640 PNG with transparent background (public/images/logo.png). */
+export const LOGO_SRC = `${import.meta.env.BASE_URL}images/logo.png`;
+
 export const PHONE_DISPLAY = '+1 337-255-2900';
 export const PHONE_HREF = 'tel:+13372552900';
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { BUSINESS_NAME, NAV_LINKS } from '@/lib/business';
+import { BUSINESS_NAME, LOGO_SRC, NAV_LINKS } from '@/lib/business';
 
 function isActiveRoute(current: string, href: string) {
   return href === '/' ? current === '/' : current.startsWith(href);
@@ -30,7 +30,9 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/" className="wordmark" aria-label={`${BUSINESS_NAME} home`} data-testid="link-wordmark">
-          <span className="wordmark-mark" aria-hidden="true">LG</span>
+          <span className="brand-badge" aria-hidden="true">
+            <img src={LOGO_SRC} alt="" width={88} height={88} decoding="async" />
+          </span>
           <span className="wordmark-copy">
             <strong>LG</strong>
             <small>Cleaning Service</small>
@@ -89,7 +91,9 @@ export function SiteHeader() {
         aria-hidden={!menuOpen}
       >
         <div className="mobile-nav-head">
-          <span className="wordmark-mark" aria-hidden="true">LG</span>
+          <span className="brand-badge" aria-hidden="true">
+            <img src={LOGO_SRC} alt="" width={88} height={88} decoding="async" />
+          </span>
           <button
             className="menu-toggle"
             type="button"

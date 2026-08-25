@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @workspace/lg-cleaning-service run build",
+  "outputDirectory": "artifacts/lg-cleaning-service/dist/public",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
