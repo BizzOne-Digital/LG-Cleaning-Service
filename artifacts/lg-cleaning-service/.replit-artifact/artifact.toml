@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "LG Cleaning Service"
+description = "A premium, conversion-focused website for LG Cleaning Service, helping residential and commercial customers in Lafayette and surrounding Louisiana communities explore services and request appointments."
+version = "1.0.0"
+id = "artifacts/lg-cleaning-service"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19299
+
+[services.development]
+run = "pnpm --filter @workspace/lg-cleaning-service run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lg-cleaning-service", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lg-cleaning-service/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19299"
+BASE_PATH = "/"
