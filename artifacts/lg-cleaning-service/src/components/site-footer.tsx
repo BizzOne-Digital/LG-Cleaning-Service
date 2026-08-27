@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import {
   BUSINESS_NAME,
   EMAIL,
@@ -55,6 +55,9 @@ export function SiteFooter() {
           </a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" data-testid="link-footer-instagram">
             <Instagram size={14} /> {INSTAGRAM_HANDLE}
+          </a>
+           <a href={'https://www.facebook.com/share/1YUs7R2mfx/?mibextid=wwXIfr'} target="_blank" rel="noreferrer" data-testid="link-footer-facebook">
+            <Facebook size={14} /> {"Facebook"}
           </a>
         </div>
 

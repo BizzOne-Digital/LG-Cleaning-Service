@@ -54,9 +54,16 @@ export default function AboutPage() {
             {REGION_LABEL}. Whether it is a one-time deep clean or ongoing visits, you can expect the
             same careful standard every time.
           </p>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-link" data-testid="link-about-instagram">
-            Follow along on Instagram ({INSTAGRAM_HANDLE}) <ArrowRight size={16} />
-          </a>
+          <div className="mb-4">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-link" data-testid="link-about-instagram">
+              Follow along on Instagram ({INSTAGRAM_HANDLE}) <ArrowRight size={16} />
+            </a>
+          </div>
+          <div>
+            <a href={'https://www.facebook.com/share/1YUs7R2mfx/?mibextid=wwXIfr'} target="_blank" rel="noreferrer" className="text-link" data-testid="link-about-facebook">
+              Follow along on Facebook ({"Facebook"}) <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import {
   Building2,
   CalendarCheck,
   Check,
+  Facebook,
   HeartHandshake,
   Home,
   Instagram,
@@ -245,6 +246,11 @@ export default function HomePage() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="contact-pill" data-testid="link-home-instagram">
             <Instagram size={17} /> {INSTAGRAM_HANDLE}
           </a>
+
+          <a href={"https://www.facebook.com/share/1YUs7R2mfx/?mibextid=wwXIfr"} target="_blank" rel="noreferrer" className="contact-pill" data-testid="link-home-facebook">
+            <Facebook size={17} /> {"Facebook"}
+          </a>
+          
         </div>
       </section>
     </main>

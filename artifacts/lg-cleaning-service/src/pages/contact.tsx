@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import {
   ArrowRight,
   CalendarCheck,
+  Facebook,
   Instagram,
   Mail,
   MapPin,
@@ -86,6 +87,14 @@ export default function ContactPage() {
               <p className="eyebrow">Follow along</p>
               <a className="contact-big-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" data-testid="link-contact-instagram">
                 <Instagram size={18} /> {INSTAGRAM_HANDLE}
+              </a>
+              <p>See our work and keep up with LG Cleaning Service.</p>
+            </div>
+
+             <div className="contact-block">
+              <p className="eyebrow">Follow along</p>
+              <a className="contact-big-link" href={'https://www.facebook.com/share/1YUs7R2mfx/?mibextid=wwXIfr'} target="_blank" rel="noreferrer" data-testid="link-contact-instagram">
+                <Facebook size={18} /> {"Facebook"}
               </a>
               <p>See our work and keep up with LG Cleaning Service.</p>
             </div>
