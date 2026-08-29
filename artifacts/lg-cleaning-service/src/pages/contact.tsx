@@ -21,7 +21,6 @@ import {
   PHONE_HREF,
   SERVICE_AREAS,
 } from '@/lib/business';
-import { ContactForm } from '@/components/contact-form';
 import { PageHero } from '@/components/page-hero';
 
 export default function ContactPage() {
@@ -65,52 +64,52 @@ export default function ContactPage() {
       </section>
 
       <section className="section">
-        <div className="page-width contact-layout">
-          <div className="contact-details">
-            <div className="contact-block">
-              <p className="eyebrow">Call or text</p>
-              <a className="contact-big-link" href={PHONE_HREF} data-testid="link-contact-phone">
-                <Phone size={18} /> {PHONE_DISPLAY}
-              </a>
-              <p>A quick conversation can often answer the important questions.</p>
+        <div className="page-width">
+          <div className="contact-details" style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '40px', marginBottom: '40px' }}>
+              <div className="contact-block" style={{ borderBottom: 'none', margin: 0, padding: 0 }}>
+                <p className="eyebrow" style={{ justifyContent: 'center' }}>Call or text</p>
+                <a className="contact-big-link" href={PHONE_HREF} data-testid="link-contact-phone">
+                  <Phone size={18} /> {PHONE_DISPLAY}
+                </a>
+                <p style={{ margin: '10px auto 0' }}>A quick conversation can often answer the important questions.</p>
+              </div>
+
+              <div className="contact-block" style={{ borderBottom: 'none', margin: 0, padding: 0 }}>
+                <p className="eyebrow" style={{ justifyContent: 'center' }}>Email</p>
+                <a className="contact-big-link contact-email" href={EMAIL_HREF} data-testid="link-contact-email">
+                  <Mail size={18} /> {EMAIL}
+                </a>
+                <p style={{ margin: '10px auto 0' }}>Send your details and we will reply with next steps or a quote.</p>
+              </div>
+
+              <div className="contact-block" style={{ borderBottom: 'none', margin: 0, padding: 0 }}>
+                <p className="eyebrow" style={{ justifyContent: 'center' }}>Follow along</p>
+                <a className="contact-big-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" data-testid="link-contact-instagram">
+                  <Instagram size={18} /> {INSTAGRAM_HANDLE}
+                </a>
+                <p style={{ margin: '10px auto 0' }}>See our work and keep up with LG Cleaning Service.</p>
+              </div>
+
+              <div className="contact-block" style={{ borderBottom: 'none', margin: 0, padding: 0 }}>
+                <p className="eyebrow" style={{ justifyContent: 'center' }}>Follow along</p>
+                <a className="contact-big-link" href={'https://www.facebook.com/share/1YUs7R2mfx/?mibextid=wwXIfr'} target="_blank" rel="noreferrer" data-testid="link-contact-facebook">
+                  <Facebook size={18} /> {"Facebook"}
+                </a>
+                <p style={{ margin: '10px auto 0' }}>See our work and keep up with LG Cleaning Service.</p>
+              </div>
             </div>
 
-            <div className="contact-block">
-              <p className="eyebrow">Email</p>
-              <a className="contact-big-link contact-email" href={EMAIL_HREF} data-testid="link-contact-email">
-                <Mail size={18} /> {EMAIL}
-              </a>
-              <p>Send your details and we will reply with next steps or a quote.</p>
+            <div className="contact-block" style={{ borderTop: '1px solid hsl(var(--border))', paddingTop: '30px', textAlign: 'center' }}>
+              <p className="eyebrow" style={{ justifyContent: 'center' }}><MapPin size={13} style={{ verticalAlign: '-2px', marginRight: 6 }} />Service area</p>
+              <p className="areas-inline" style={{ margin: '0 auto' }}>{SERVICE_AREAS.join(' · ')}</p>
             </div>
 
-            <div className="contact-block">
-              <p className="eyebrow">Follow along</p>
-              <a className="contact-big-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" data-testid="link-contact-instagram">
-                <Instagram size={18} /> {INSTAGRAM_HANDLE}
-              </a>
-              <p>See our work and keep up with LG Cleaning Service.</p>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <Link href="/booking" className="button button-primary contact-book" data-testid="link-contact-booking" style={{ maxWidth: '300px' }}>
+                Book Your Cleaning <ArrowRight size={16} strokeWidth={2} />
+              </Link>
             </div>
-
-             <div className="contact-block">
-              <p className="eyebrow">Follow along</p>
-              <a className="contact-big-link" href={'https://www.facebook.com/share/1YUs7R2mfx/?mibextid=wwXIfr'} target="_blank" rel="noreferrer" data-testid="link-contact-instagram">
-                <Facebook size={18} /> {"Facebook"}
-              </a>
-              <p>See our work and keep up with LG Cleaning Service.</p>
-            </div>
-
-            <div className="contact-block">
-              <p className="eyebrow"><MapPin size={13} style={{ verticalAlign: '-2px', marginRight: 6 }} />Service area</p>
-              <p className="areas-inline">{SERVICE_AREAS.join(' · ')}</p>
-            </div>
-
-            <Link href="/booking" className="button button-primary contact-book" data-testid="link-contact-booking">
-              Book Your Cleaning <ArrowRight size={16} strokeWidth={2} />
-            </Link>
-          </div>
-
-          <div className="contact-form-card">
-            <ContactForm />
           </div>
         </div>
       </section>
